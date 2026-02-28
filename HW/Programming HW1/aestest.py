@@ -11,10 +11,10 @@ if __name__ == "__main__":
 
     key = os.urandom(16)
 
-    print("Secret Key:", key.hex())
+    print("Secret Key:", " ".join(f"{b:02X}" for b in key))
 
     ciphertext = encrypt(key, message)
-    print("Ciphertext:", ciphertext.hex())
+    print("Ciphertext:", " ".join(f"{b:02X}" for b in ciphertext))
 
     decrypted = decrypt(key, ciphertext)
     print("Decrypted:", decrypted.decode())
